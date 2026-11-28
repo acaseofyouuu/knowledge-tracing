@@ -1,0 +1,8 @@
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+.idea/
+.coverage
+/data/
+/Python 实践课程期末项目任务书.docx

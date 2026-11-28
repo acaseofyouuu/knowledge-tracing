@@ -1,0 +1,6 @@
+[
+  {"item_id": 101, "kc_id": 12, "correct": 1, "timestamp": 1700000000},
+  {"item_id": 102, "kc_id": 12, "correct": 0, "timestamp": 1700000060},
+  {"item_id": 103, "kc_id": 24, "correct": 1, "timestamp": 1700000120},
+  {"item_id": 104, "kc_id": 12, "correct": 1, "timestamp": 1700000180}
+]
