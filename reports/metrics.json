@@ -1,0 +1,7 @@
+{
+  "split": "validation",
+  "model": "item_rate",
+  "predictions": 23670,
+  "auc": 0.7843,
+  "acc": 0.7955
+}

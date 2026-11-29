@@ -1,37 +1,55 @@
 # 项目三 知识追踪
 
-给定一名学生按时间排列的答题历史，预测下一题答对的概率。课程评测入口是根目录的 `predict(sequence)`。
+根据一名学生的历史作答和目标题的 ID、知识点，预测该学生答对目标题的概率。课程数据来自整理后的 DBE-KT22。
 
-## 在 PyCharm 中运行
+## 数据与复现
 
-1. 打开仓库根目录，选择 Python 3.11 或更新版本作为项目解释器。可以创建独立的 `.venv`。
-2. 在 PyCharm 中运行根目录的 `demo.py`，或在终端执行 `python demo.py`。示例的预测概率为 `0.666667`。
-3. 在终端执行 `python -m unittest discover -s tests -v` 运行测试。
-
-有 GNU Make 时，也可用 `make setup`、`make demo` 和 `make test`。若 Windows 将 GNU Make 安装为 `mingw32-make`，用该命令替代 `make`。
-
-## 导入与校验答题数据
-
-程序使用 UTF-8 JSONL 作为内部格式，每行是一条答题记录。
-
-```json
-{"student_id":"student-a","item_id":100,"kc_id":10,"correct":0,"timestamp":1700000000}
-```
-
-`student_id` 是非空字符串。题目 ID、知识点 ID 和时间戳使用整数，`correct` 使用整数 0 或 1。同一学生的记录按时间戳排序，同一时间戳的记录保留文件中的顺序。
-
-在 PyCharm 终端运行下面的命令，查看输入数据和划分后的训练集、验证集各有多少学生和答题记录。合成样例包含 3 名学生，其中 1 名因总作答数少于 15 被过滤。也可以使用 `make data-check`。
+在 PyCharm 打开仓库目录，选择 Python 3.11 或更新版本作为解释器。将课程发放的 `知识追踪_学生用.zip` 放在项目根目录。程序可直接读取压缩包，也支持解压后的 Excel 工作簿。若数据放在其他位置，通过 `COURSE_DATA` 指定路径，例如 `make eval COURSE_DATA=data/student.xlsx`。课程原始文件由 Git 忽略。
 
 ```sh
-python -m src.prepare_data examples/synthetic_answers.jsonl
+make setup
+make course-check
+make test
+make eval
 ```
 
-课程数据发下来后，把原文件放在 Git 忽略的 `data/` 目录。按实际字段转换为内部格式后，把命令中的示例路径换成转换后的文件路径。
+项目附带已用课程训练集拟合的基线参数。需要重新拟合时运行 `make train`，随后再运行 `make eval`。Windows 的 GNU Make 若名为 `mingw32-make`，用该命令替代 `make`。在 PyCharm 终端也可以直接运行：
 
-## 当前进度
+```sh
+python -m pip install -r requirements.txt
+python -m src.evaluate check
+python -m unittest discover -s tests -v
+python -m src.evaluate train
+python -m src.evaluate eval
+```
 
-仓库包含合成的答题历史和一个用于验证接口的预测器。它用加一平滑计算历史正确率，即（答对次数 + 1）÷（历史长度 + 2）。`demo.py` 展示输入、输出和本地运行方式。合成样例只用于检查程序，课程指标等正式数据接入后再评测。
+`check`、`train` 和 `eval` 可在命令末尾接自定义数据路径。`make demo` 使用合成答题历史和已保存的参数，演示预测接口。
 
-已实现适用于标准答题记录的数据处理逻辑。程序过滤总作答数少于 15 的学生，按时间排序，按学生划分训练和验证。每个预测样本只用目标答题之前的历史，支持限制历史长度，也保留空历史样本供冷启动分析。
+## 数据处理
 
-收到课程数据后，确认原始字段、同一时间戳的实际作答顺序，以及评测接口是否提供下一题信息。随后接入正式数据，实现 BKT 和 IRT 基线，训练模型并完成 `make eval`、消融实验和报告。
+保留课程预先划分的训练集和验证集。导入时检查必需字段、标签、按学生组织的连续 `step`，以及按带时区的结束时间和记录编号确定的作答顺序。每次作答保留全部知识点，并作为一个预测目标。验证集有两条作答的开始时间晚于结束时间，保留其已有顺序和标签，基线只使用目标题目 ID。
+
+| 划分 | 学生数 | 作答记录 |
+| --- | ---: | ---: |
+| 训练集 | 772 | 112,679 |
+| 验证集 | 165 | 23,835 |
+
+评测从每名学生的第 2 条记录开始。当前作答标签只用于计分，随后才进入该生后续预测的历史。
+
+## 预测接口和基线结果
+
+```python
+from predict import predict
+
+history = [{"item_id": 12, "kc_ids": [3, 5], "correct": 1}]
+target = {"item_id": 18, "kc_ids": [6]}
+probability = predict(history, target)
+```
+
+基线以训练集中目标题目的历史正确率作为预测概率，遇到未见过的题目时回退到训练集的整体正确率。参数保存在 `models/item_rate.json`。该基线提供后续知识追踪模型的比较起点。
+
+| 验证方法 | 预测数 | AUC | ACC |
+| --- | ---: | ---: | ---: |
+| 训练集题目正确率 | 23,670 | 0.7843 | 0.7955 |
+
+`make eval` 用已保存的参数和课程验证集生成 `reports/metrics.json`。ACC 以概率大于等于 0.5 判为答对。

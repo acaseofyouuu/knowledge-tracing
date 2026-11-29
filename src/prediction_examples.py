@@ -1,8 +1,23 @@
 from collections.abc import Iterator, Mapping, Sequence
 from random import Random
-from typing import Literal
+from typing import Literal, TypedDict
 
-from predict import AnswerRecord
+
+class AnswerRecord(TypedDict):
+    item_id: int
+    kc_id: int
+    correct: Literal[0, 1]
+    timestamp: int
+
+
+class TargetQuestion(TypedDict):
+    item_id: int
+    kc_ids: list[int]
+
+
+class HistoryAnswer(TargetQuestion):
+    correct: Literal[0, 1]
+
 
 StudentHistories = dict[str, list[AnswerRecord]]
 
@@ -42,12 +57,14 @@ def split_student_histories(
 
 
 def iter_prediction_examples(
-    history: Sequence[AnswerRecord], *, max_history: int | None = None
-) -> Iterator[tuple[Sequence[AnswerRecord], Literal[0, 1]]]:
-    """Yield an ordered prefix and the following answer's correctness."""
+    history: Sequence[HistoryAnswer], *, max_history: int | None = None
+) -> Iterator[tuple[list[HistoryAnswer], TargetQuestion, Literal[0, 1]]]:
+    """Yield past answers, the current question and its separate label."""
     if max_history is not None and max_history < 1:
         raise ValueError("max_history must be positive")
 
-    for target_index, target in enumerate(history):
+    for target_index in range(1, len(history)):
         start = 0 if max_history is None else max(0, target_index - max_history)
-        yield history[start:target_index], target["correct"]
+        current = history[target_index]
+        target: TargetQuestion = {"item_id": current["item_id"], "kc_ids": current["kc_ids"]}
+        yield list(history[start:target_index]), target, current["correct"]

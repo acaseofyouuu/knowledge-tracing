@@ -1,1 +1,2 @@
-# 当前样例和测试仅使用 Python 标准库。
+et_xmlfile==2.0.0
+openpyxl==3.1.5

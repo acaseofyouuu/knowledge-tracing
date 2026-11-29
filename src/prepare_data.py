@@ -3,8 +3,7 @@ import json
 from pathlib import Path
 from typing import Literal, cast
 
-from predict import AnswerRecord
-from src.prediction_examples import StudentHistories, split_student_histories
+from src.prediction_examples import AnswerRecord, StudentHistories, split_student_histories
 
 
 def load_answer_histories(path: Path) -> StudentHistories:

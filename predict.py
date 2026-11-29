@@ -1,15 +1,14 @@
-from collections.abc import Sequence
-from typing import Literal, TypedDict
+from functools import cache
+
+from baseline.item_rate import MODEL_PATH, ItemRate
+from src.prediction_examples import HistoryAnswer, TargetQuestion
 
 
-class AnswerRecord(TypedDict):
-    item_id: int
-    kc_id: int
-    correct: Literal[0, 1]
-    timestamp: int
+@cache
+def _model() -> ItemRate:
+    return ItemRate.load(MODEL_PATH)
 
 
-def predict(sequence: Sequence[AnswerRecord]) -> float:
-    """Estimate the next-answer probability from past correctness."""
-    correct_count = sum(record["correct"] for record in sequence)
-    return (correct_count + 1) / (len(sequence) + 2)
+def predict(history: list[HistoryAnswer], target: TargetQuestion) -> float:
+    """Return the trained correctness rate for the target item."""
+    return _model().probability(target["item_id"])

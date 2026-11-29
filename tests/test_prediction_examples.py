@@ -1,8 +1,12 @@
 import unittest
 from typing import Literal
 
-from predict import AnswerRecord
-from src.prediction_examples import iter_prediction_examples, split_student_histories
+from src.prediction_examples import (
+    AnswerRecord,
+    HistoryAnswer,
+    iter_prediction_examples,
+    split_student_histories,
+)
 
 
 def answer(index: int, correct: Literal[0, 1] = 1) -> AnswerRecord:
@@ -44,22 +48,28 @@ class StudentSplitTests(unittest.TestCase):
 
 
 class PredictionExamplesTests(unittest.TestCase):
-    def test_excludes_target_answer_and_future_records(self) -> None:
-        first = answer(1, 1)
-        second = answer(2, 0)
-        third = answer(3, 1)
+    def test_excludes_first_answer_target_label_and_future_records(self) -> None:
+        first: HistoryAnswer = {"item_id": 1, "kc_ids": [12], "correct": 1}
+        second: HistoryAnswer = {"item_id": 2, "kc_ids": [12, 15], "correct": 0}
+        third: HistoryAnswer = {"item_id": 3, "kc_ids": [15], "correct": 1}
 
+        self.assertEqual(list(iter_prediction_examples([first])), [])
         self.assertEqual(
             list(iter_prediction_examples([first, second, third])),
-            [([], 1), ([first], 0), ([first, second], 1)],
+            [
+                ([first], {"item_id": 2, "kc_ids": [12, 15]}, 0),
+                ([first, second], {"item_id": 3, "kc_ids": [15]}, 1),
+            ],
         )
 
     def test_truncates_to_most_recent_records(self) -> None:
-        history = [answer(index) for index in range(5)]
+        history: list[HistoryAnswer] = [
+            {"item_id": index, "kc_ids": [12], "correct": 1} for index in range(5)
+        ]
 
         examples = list(iter_prediction_examples(history, max_history=2))
 
-        self.assertEqual(examples[-1], (history[2:4], 1))
+        self.assertEqual(examples[-1], (history[2:4], {"item_id": 4, "kc_ids": [12]}, 1))
 
     def test_rejects_nonpositive_history_limit(self) -> None:
         with self.assertRaisesRegex(ValueError, "max_history"):
