@@ -6,9 +6,10 @@ from itertools import chain
 from pathlib import Path
 from zipfile import BadZipFile
 
-from baseline.item_rate import MODEL_PATH, ItemRate
+from baseline.item_rate import MODEL_PATH as BASELINE_PATH, ItemRate
 from predict import predict
 from src.course_data import TRAIN_SHEET, VALIDATION_SHEET, read_course_splits
+from src.history_model import MODEL_PATH
 from src.prediction_examples import iter_prediction_examples
 
 METRICS_PATH = Path(__file__).resolve().parents[1] / "reports" / "metrics.json"
@@ -53,12 +54,21 @@ def main() -> None:
     try:
         if args.command == "eval":
             validation = read_course_splits(args.data, VALIDATION_SHEET)[VALIDATION_SHEET]
-            predictions = (
-                (predict(history, target), label)
+            baseline = ItemRate.load(BASELINE_PATH)
+            predictions = [
+                (predict(history, target), baseline.probability(target["item_id"]), label)
                 for student in validation.histories.values()
                 for history, target, label in iter_prediction_examples(student)
-            )
-            metrics = {"split": "validation", "model": "item_rate", **score_predictions(predictions)}
+            ]
+            metrics = {
+                "split": "validation",
+                "model": "history_logistic",
+                **score_predictions((model_score, label) for model_score, _, label in predictions),
+                "baseline": {
+                    "model": "item_rate",
+                    **score_predictions((base_score, label) for _, base_score, label in predictions),
+                },
+            }
             result = json.dumps(metrics, indent=2)
             METRICS_PATH.parent.mkdir(parents=True, exist_ok=True)
             METRICS_PATH.write_text(result + "\n", encoding="utf-8")
@@ -66,9 +76,14 @@ def main() -> None:
         else:
             splits = read_course_splits(args.data)
             if args.command == "train":
-                answers = chain.from_iterable(splits[TRAIN_SHEET].histories.values())
-                ItemRate.fit(answers).save(MODEL_PATH)
-                print(f"Saved item-rate baseline to {MODEL_PATH}")
+                from src.train import fit_history_model
+
+                histories = splits[TRAIN_SHEET].histories.values()
+                baseline = ItemRate.fit(chain.from_iterable(histories))
+                model = fit_history_model(histories)
+                baseline.save(BASELINE_PATH)
+                model.save(MODEL_PATH)
+                print(f"Saved baseline to {BASELINE_PATH} and history model to {MODEL_PATH}")
             else:
                 print(json.dumps({
                     "training": splits[TRAIN_SHEET].counts(),

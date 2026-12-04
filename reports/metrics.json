@@ -1,7 +1,13 @@
 {
   "split": "validation",
-  "model": "item_rate",
+  "model": "history_logistic",
   "predictions": 23670,
-  "auc": 0.7843,
-  "acc": 0.7955
+  "auc": 0.8085,
+  "acc": 0.8032,
+  "baseline": {
+    "model": "item_rate",
+    "predictions": 23670,
+    "auc": 0.7843,
+    "acc": 0.7955
+  }
 }

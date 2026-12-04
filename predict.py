@@ -1,14 +1,14 @@
 from functools import cache
 
-from baseline.item_rate import MODEL_PATH, ItemRate
+from src.history_model import MODEL_PATH, HistoryLogistic
 from src.prediction_examples import HistoryAnswer, TargetQuestion
 
 
 @cache
-def _model() -> ItemRate:
-    return ItemRate.load(MODEL_PATH)
+def _model() -> HistoryLogistic:
+    return HistoryLogistic.load(MODEL_PATH)
 
 
 def predict(history: list[HistoryAnswer], target: TargetQuestion) -> float:
-    """Return the trained correctness rate for the target item."""
-    return _model().probability(target["item_id"])
+    """Predict the probability of a correct answer to the target question."""
+    return _model().probability(history, target)

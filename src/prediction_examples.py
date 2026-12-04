@@ -19,6 +19,10 @@ class HistoryAnswer(TargetQuestion):
     correct: Literal[0, 1]
 
 
+def target_question(answer: HistoryAnswer) -> TargetQuestion:
+    return {"item_id": answer["item_id"], "kc_ids": answer["kc_ids"]}
+
+
 StudentHistories = dict[str, list[AnswerRecord]]
 
 
@@ -66,5 +70,4 @@ def iter_prediction_examples(
     for target_index in range(1, len(history)):
         start = 0 if max_history is None else max(0, target_index - max_history)
         current = history[target_index]
-        target: TargetQuestion = {"item_id": current["item_id"], "kc_ids": current["kc_ids"]}
-        yield list(history[start:target_index]), target, current["correct"]
+        yield list(history[start:target_index]), target_question(current), current["correct"]
