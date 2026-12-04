@@ -10,6 +10,7 @@ from openpyxl import load_workbook
 
 from src.prediction_examples import HistoryAnswer
 
+DEFAULT_DATA_PATH = Path("知识追踪_学生用.zip")
 TRAIN_SHEET = "训练集"
 VALIDATION_SHEET = "验证集"
 COLUMNS = (

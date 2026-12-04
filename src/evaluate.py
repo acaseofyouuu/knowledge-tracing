@@ -8,7 +8,7 @@ from zipfile import BadZipFile
 
 from baseline.item_rate import MODEL_PATH as BASELINE_PATH, ItemRate
 from predict import predict
-from src.course_data import TRAIN_SHEET, VALIDATION_SHEET, read_course_splits
+from src.course_data import DEFAULT_DATA_PATH, TRAIN_SHEET, VALIDATION_SHEET, read_course_splits
 from src.history_model import MODEL_PATH
 from src.prediction_examples import iter_prediction_examples
 
@@ -46,7 +46,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Check, train or evaluate on the student dataset.")
     parser.add_argument("command", choices=("check", "train", "eval"))
     parser.add_argument(
-        "data", type=Path, nargs="?", default=Path("知识追踪_学生用.zip"),
+        "data", type=Path, nargs="?", default=DEFAULT_DATA_PATH,
         help="Path to the course XLSX file or student ZIP",
     )
     args = parser.parse_args()
