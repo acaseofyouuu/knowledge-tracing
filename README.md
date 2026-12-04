@@ -58,3 +58,5 @@ probability = predict(history, target)
 `make eval` 用已保存的参数和课程验证集生成 `reports/metrics.json`，在相同的预测目标上评测两个模型。ACC 以概率大于等于 0.5 判为答对。
 
 用 `make ablation` 或 `python -m src.ablation` 比较完整历史与最近 20、50、100 条作答，并复现两个错判案例的统计摘要。[历史长度对照与错判分析](reports/ablation.md)
+
+[期末实验报告 PDF](reports/final_report.pdf) 汇总数据处理、模型、验证结果、历史长度对照和错判分析。
