@@ -1,0 +1,34 @@
+{
+  "inner_results": {
+    "8": {
+      "correct": 17507,
+      "accuracy": 0.7991144787292314,
+      "auc": 0.8114811831341682
+    },
+    "15": {
+      "correct": 17499,
+      "accuracy": 0.798749315318605,
+      "auc": 0.8109783172083941
+    },
+    "31": {
+      "correct": 17489,
+      "accuracy": 0.7982928610553223,
+      "auc": 0.8100261099944874
+    }
+  },
+  "selected_leaves": 8,
+  "holdout_students": 154,
+  "threshold": 0.5,
+  "validation_students": 165,
+  "validation_targets": 23670,
+  "validation": {
+    "correct": 19048,
+    "accuracy": 0.8047317279256443,
+    "auc": 0.8159437829623437
+  },
+  "net_additional_correct_vs_v1": 37,
+  "paired_student_bootstrap_95_interval_vs_v1": [
+    -0.0007638214541832155,
+    0.003998474642781897
+  ]
+}

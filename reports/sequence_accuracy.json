@@ -1,0 +1,11 @@
+{
+  "model": "transition_gradient_boosting",
+  "split": "validation",
+  "threshold": 0.5,
+  "predictions": 23670,
+  "correct": 19059,
+  "errors": 4611,
+  "accuracy": 0.8051964512040558,
+  "auc": 0.8147198107767414,
+  "unavoidable_errors_from_identical_inputs": 172
+}
