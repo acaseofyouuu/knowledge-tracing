@@ -1,0 +1,45 @@
+{
+  "oof_students": 772,
+  "oof_baseline": {
+    "correct": 89168,
+    "accuracy": 0.796804489442126,
+    "auc": 0.8104030385535701
+  },
+  "oof_candidates": {
+    "20": {
+      "correct": 89073,
+      "accuracy": 0.7959555702502972,
+      "auc": 0.8076168275008334
+    },
+    "100": {
+      "correct": 89152,
+      "accuracy": 0.7966615135782391,
+      "auc": 0.8096367265085258
+    },
+    "1000": {
+      "correct": 89227,
+      "accuracy": 0.7973317129402093,
+      "auc": 0.810989875735393
+    }
+  },
+  "shrinkage": 1000,
+  "threshold": 0.5,
+  "validation_targets": 23670,
+  "baseline": {
+    "correct": 19066,
+    "accuracy": 0.8054921841994085,
+    "auc": 0.8159330637075656
+  },
+  "candidate": {
+    "correct": 19043,
+    "accuracy": 0.8045204900718209,
+    "auc": 0.8173455148523636
+  },
+  "common_fixed": 38,
+  "corrected": 170,
+  "introduced": 193,
+  "paired_student_bootstrap_interval": [
+    -0.0025372104261144526,
+    0.00046251083135002383
+  ]
+}

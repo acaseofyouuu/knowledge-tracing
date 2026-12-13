@@ -64,3 +64,5 @@ probability = predict(history, target)
 用 `make ablation` 或 `python -m src.ablation` 复现历史逻辑回归的历史长度对照和两个错判案例。默认模型的参数选择和单模型对照可分别通过 `python -m experiments.catboost_accuracy` 和 `python -m experiments.state_accuracy` 依次复现。[历史长度对照与错判分析](reports/ablation.md) · [准确率实验对照](reports/accuracy_comparison.md)
 
 [v1.0 实验报告 PDF](reports/final_report.pdf) 汇总原版逻辑回归的实验结果。当前默认模型的结果见 [CatBoost 与掌握状态对照](reports/state_accuracy.json)。
+
+对 3,981 次共同错判的分组统计、四种针对性改进和复现命令见[共同错题分析](reports/common_error_analysis.md)。

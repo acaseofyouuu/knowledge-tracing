@@ -1,0 +1,35 @@
+{
+  "holdout_students": 515,
+  "holdout_baseline": {
+    "correct": 60177,
+    "accuracy": 0.7970146881580864,
+    "auc": 0.8115909775972789
+  },
+  "holdout_candidate": {
+    "correct": 60252,
+    "accuracy": 0.7980080261711455,
+    "auc": 0.8125602401131882
+  },
+  "rank": 8,
+  "drift": 0.025,
+  "weight": 0.25,
+  "threshold": 0.5,
+  "validation_targets": 23670,
+  "baseline": {
+    "correct": 19066,
+    "accuracy": 0.8054921841994085,
+    "auc": 0.8159330637075656
+  },
+  "candidate": {
+    "correct": 19042,
+    "accuracy": 0.8044782425010562,
+    "auc": 0.8170239778700096
+  },
+  "common_fixed": 47,
+  "corrected": 190,
+  "introduced": 214,
+  "paired_student_bootstrap_interval": [
+    -0.0026938633470997707,
+    0.0005869418325859069
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "holdout_students": 257,
+  "holdout_baseline": {
+    "correct": 30341,
+    "accuracy": 0.7961636358865359,
+    "auc": 0.8095467020574334
+  },
+  "holdout_candidates": {
+    "0.2": {
+      "correct": 30347,
+      "accuracy": 0.7963210790102075,
+      "auc": 0.8095018998561174
+    },
+    "0.4": {
+      "correct": 30321,
+      "accuracy": 0.7956388254742974,
+      "auc": 0.8089028062288532
+    },
+    "0.6": {
+      "correct": 30293,
+      "accuracy": 0.7949040908971634,
+      "auc": 0.8077403917973861
+    },
+    "0.8": {
+      "correct": 30281,
+      "accuracy": 0.7945892046498203,
+      "auc": 0.8060358587407799
+    },
+    "1.0": {
+      "correct": 30223,
+      "accuracy": 0.7930672544543284,
+      "auc": 0.803776311158639
+    }
+  },
+  "weight": 0.2,
+  "validation_targets": 23670,
+  "threshold": 0.5,
+  "baseline": {
+    "correct": 19066,
+    "accuracy": 0.8054921841994085,
+    "auc": 0.8159330637075656
+  },
+  "candidate": {
+    "correct": 19067,
+    "accuracy": 0.8055344317701733,
+    "auc": 0.8161578681830723
+  },
+  "common_fixed": 0,
+  "corrected": 79,
+  "introduced": 78,
+  "paired_student_bootstrap_interval": [
+    -0.0009355438133625796,
+    0.0010237204567939983
+  ]
+}
