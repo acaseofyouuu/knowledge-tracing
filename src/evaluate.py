@@ -7,10 +7,9 @@ from pathlib import Path
 from zipfile import BadZipFile
 
 from baseline.item_rate import MODEL_PATH as BASELINE_PATH, ItemRate
-from predict import predict
 from src.course_data import DEFAULT_DATA_PATH, TRAIN_SHEET, VALIDATION_SHEET, read_course_splits
 from src.history_model import MODEL_PATH
-from src.prediction_examples import iter_prediction_examples
+from src.mastery_model import MasteryModel
 
 METRICS_PATH = Path(__file__).resolve().parents[1] / "reports" / "metrics.json"
 
@@ -55,18 +54,15 @@ def main() -> None:
         if args.command == "eval":
             validation = read_course_splits(args.data, VALIDATION_SHEET)[VALIDATION_SHEET]
             baseline = ItemRate.load(BASELINE_PATH)
-            predictions = [
-                (predict(history, target), baseline.probability(target["item_id"]), label)
-                for student in validation.histories.values()
-                for history, target, label in iter_prediction_examples(student)
-            ]
+            probabilities, labels = MasteryModel.load().score_histories(validation.histories)
             metrics = {
                 "split": "validation",
-                "model": "history_logistic",
-                **score_predictions((model_score, label) for model_score, _, label in predictions),
+                "model": "catboost_mastery_state",
+                **score_predictions(zip(probabilities, labels, strict=True)),
                 "baseline": {
                     "model": "item_rate",
-                    **score_predictions((base_score, label) for _, base_score, label in predictions),
+                    **score_predictions((baseline.probability(a["item_id"]), a["correct"])
+                                        for seq in validation.histories.values() for a in seq[1:]),
                 },
             }
             result = json.dumps(metrics, indent=2)
@@ -83,7 +79,8 @@ def main() -> None:
                 model = fit_history_model(histories)
                 baseline.save(BASELINE_PATH)
                 model.save(MODEL_PATH)
-                print(f"Saved baseline to {BASELINE_PATH} and history model to {MODEL_PATH}")
+                MasteryModel.fit(splits[TRAIN_SHEET].histories).save()
+                print("Saved the baseline, logistic model and CatBoost/mastery model.")
             else:
                 print(json.dumps({
                     "training": splits[TRAIN_SHEET].counts(),

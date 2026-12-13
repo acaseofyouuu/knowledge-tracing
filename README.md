@@ -48,15 +48,19 @@ probability = predict(history, target)
 
 基线以训练集中目标题目的历史正确率作为预测概率，遇到未见过的题目时回退到训练集的整体正确率。参数保存在 `models/item_rate.json`。
 
-知识追踪模型使用逻辑回归。它结合目标题目和知识点、学生的总体正确率、最近 10 题的表现，以及该题和相关知识点的历史练习表现。一道作答可以更新多个知识点的统计。预测含多个知识点的题目时，取这些知识点历史正确率的均值和最低值，并等权使用各知识点的标识特征。未见过的题目仍可使用已知知识点和学生历史来预测。训练使用 scikit-learn，预测由 `predict.py` 读取 `models/history_logistic.json` 中的权重在本地完成。
+默认模型结合 CatBoost 和八状态隐马尔可夫模型，两者的答对概率分别占 75% 和 25%。CatBoost 使用题目难度、首答与重做、近期表现和相关知识点的练习历史。隐状态模型逐题更新学生可能处于各个掌握状态的概率。当前作答的真实结果只在预测结束后更新状态。所有知识点均参与统计，同时保留目标题的知识点组合作为类别特征。遇到新题时，题目难度回退到训练集整体正确率，模型仍可利用已知知识点和学生历史。
+
+在 772 名训练学生中留出 154 人选择树深、迭代次数、状态数及组合权重，随后用全部训练学生重新拟合。训练 CatBoost 时按学生做五折交叉拟合，一名学生的题目难度特征来自其他折。训练好的模型保存在 `models/mastery.joblib`，由 `predict.py` 离线加载。原来的历史逻辑回归保留作对照。
 
 | 验证方法 | 预测数 | AUC | ACC |
 | --- | ---: | ---: | ---: |
 | 训练集题目正确率 | 23,670 | 0.7843 | 0.7955 |
 | 答题历史逻辑回归 | 23,670 | 0.8085 | 0.8032 |
+| CatBoost | 23,670 | 0.8148 | 0.8055 |
+| CatBoost + 掌握状态（默认） | 23,670 | 0.8159 | 0.8055 |
 
 `make eval` 用已保存的参数和课程验证集生成 `reports/metrics.json`，在相同的预测目标上评测两个模型。ACC 以概率大于等于 0.5 判为答对。
 
-用 `make ablation` 或 `python -m src.ablation` 比较完整历史与最近 20、50、100 条作答，并复现两个错判案例的统计摘要。[历史长度对照与错判分析](reports/ablation.md)
+用 `make ablation` 或 `python -m src.ablation` 复现历史逻辑回归的历史长度对照和两个错判案例。默认模型的参数选择和单模型对照可分别通过 `python -m experiments.catboost_accuracy` 和 `python -m experiments.state_accuracy` 依次复现。[历史长度对照与错判分析](reports/ablation.md) · [准确率实验对照](reports/accuracy_comparison.md)
 
-[期末实验报告 PDF](reports/final_report.pdf) 汇总数据处理、模型、验证结果、历史长度对照和错判分析。
+[v1.0 实验报告 PDF](reports/final_report.pdf) 汇总原版逻辑回归的实验结果。当前默认模型的结果见 [CatBoost 与掌握状态对照](reports/state_accuracy.json)。

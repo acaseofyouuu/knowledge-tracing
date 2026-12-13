@@ -1,9 +1,9 @@
 {
   "split": "validation",
-  "model": "history_logistic",
+  "model": "catboost_mastery_state",
   "predictions": 23670,
-  "auc": 0.8085,
-  "acc": 0.8032,
+  "auc": 0.8159,
+  "acc": 0.8055,
   "baseline": {
     "model": "item_rate",
     "predictions": 23670,

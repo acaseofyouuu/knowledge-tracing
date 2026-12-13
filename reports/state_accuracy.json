@@ -1,0 +1,105 @@
+{
+  "inner_results": [
+    {
+      "states": 4,
+      "state_weight": 0.0,
+      "correct": 17511,
+      "accuracy": 0.7992970604345444,
+      "auc": 0.8112612306857598
+    },
+    {
+      "states": 4,
+      "state_weight": 0.25,
+      "correct": 17503,
+      "accuracy": 0.7989318970239182,
+      "auc": 0.812130643772812
+    },
+    {
+      "states": 4,
+      "state_weight": 0.5,
+      "correct": 17502,
+      "accuracy": 0.79888625159759,
+      "auc": 0.812174714767965
+    },
+    {
+      "states": 4,
+      "state_weight": 0.75,
+      "correct": 17484,
+      "accuracy": 0.7980646339236809,
+      "auc": 0.8114037253699836
+    },
+    {
+      "states": 4,
+      "state_weight": 1.0,
+      "correct": 17484,
+      "accuracy": 0.7980646339236809,
+      "auc": 0.809714605574024
+    },
+    {
+      "states": 8,
+      "state_weight": 0.0,
+      "correct": 17511,
+      "accuracy": 0.7992970604345444,
+      "auc": 0.8112612306857598
+    },
+    {
+      "states": 8,
+      "state_weight": 0.25,
+      "correct": 17521,
+      "accuracy": 0.7997535146978273,
+      "auc": 0.812498277757953
+    },
+    {
+      "states": 8,
+      "state_weight": 0.5,
+      "correct": 17512,
+      "accuracy": 0.7993427058608727,
+      "auc": 0.8127792188512715
+    },
+    {
+      "states": 8,
+      "state_weight": 0.75,
+      "correct": 17504,
+      "accuracy": 0.7989775424502464,
+      "auc": 0.8120637667277144
+    },
+    {
+      "states": 8,
+      "state_weight": 1.0,
+      "correct": 17494,
+      "accuracy": 0.7985210881869637,
+      "auc": 0.8104231572286116
+    }
+  ],
+  "selected": {
+    "states": 8,
+    "state_weight": 0.25,
+    "correct": 17521,
+    "accuracy": 0.7997535146978273,
+    "auc": 0.812498277757953
+  },
+  "holdout_students": 154,
+  "validation_students": 165,
+  "validation_targets": 23670,
+  "threshold": 0.5,
+  "validation": {
+    "correct": 19066,
+    "accuracy": 0.8054921841994085,
+    "auc": 0.8159330637075656
+  },
+  "catboost_only": {
+    "correct": 19066,
+    "accuracy": 0.8054921841994085,
+    "auc": 0.8147500168133214
+  },
+  "state_only": {
+    "correct": 19015,
+    "accuracy": 0.8033375580904099,
+    "auc": 0.8132057478057091
+  },
+  "net_additional_correct_vs_v1": 55,
+  "paired_student_bootstrap_95_interval_vs_v1": [
+    -8.755906955401387e-05,
+    0.00476515719661699
+  ]
+}

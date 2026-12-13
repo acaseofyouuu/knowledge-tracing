@@ -6,7 +6,8 @@ from unittest.mock import patch
 from baseline.item_rate import ItemRate
 from predict import predict
 from src.history_model import HistoryLogistic
-from src.prediction_examples import HistoryAnswer
+from src.mastery_model import MasteryModel
+from src.prediction_examples import HistoryAnswer, target_question
 
 
 class ItemRateTests(unittest.TestCase):
@@ -32,6 +33,23 @@ class ItemRateTests(unittest.TestCase):
 
 
 class PredictTests(unittest.TestCase):
+    def test_default_model_agrees_with_batch_and_is_independent_of_future_labels(self) -> None:
+        records = [
+            {"item_id": 2, "kc_ids": [4], "correct": 1},
+            {"item_id": 3, "kc_ids": [4], "correct": 0},
+            {"item_id": 2, "kc_ids": [4], "correct": 1},
+            {"item_id": 4, "kc_ids": [6], "correct": 0},
+        ]
+        changed = [dict(a, correct=1-a["correct"]) if i >= 2 else a for i, a in enumerate(records)]
+        model = MasteryModel.load()
+        original, _ = model.score_histories({1: records})
+        alternate, _ = model.score_histories({1: changed})
+        self.assertEqual(list(original[:2]), list(alternate[:2]))
+        for i in range(1, len(records)):
+            self.assertAlmostEqual(predict(records[:i], target_question(records[i])), original[i-1])
+        unseen = predict([], {"item_id": 9999, "kc_ids": []})
+        self.assertTrue(0 <= unseen <= 1)
+
     def test_uses_history_and_target(self) -> None:
         correct: list[HistoryAnswer] = [{"item_id": 30, "kc_ids": [2], "correct": 1}]
         incorrect: list[HistoryAnswer] = [{"item_id": 30, "kc_ids": [2], "correct": 0}]
