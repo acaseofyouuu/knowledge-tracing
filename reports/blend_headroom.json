@@ -1,0 +1,30 @@
+{
+  "training_students": 772,
+  "student_folds": 3,
+  "threshold": 0.5,
+  "weights_catboost_mastery_difficulty": [
+    0.48793456738286817,
+    0.15995538530545314,
+    0.3521100473116787
+  ],
+  "validation_targets": 23670,
+  "current_default": {
+    "correct": 19066,
+    "accuracy": 0.8054921841994085,
+    "auc": 0.8159330637075656
+  },
+  "new_blend": {
+    "correct": 19063,
+    "accuracy": 0.8053654414871145,
+    "auc": 0.8166163209004751
+  },
+  "corrections": 118,
+  "new_errors": 121,
+  "paired_student_bootstrap_95_interval": [
+    -0.0013191130324895915,
+    0.0011279075001554041
+  ],
+  "all_three_wrong": 3981,
+  "hindsight_best_of_three_correct": 19689,
+  "hindsight_best_of_three_acc": 0.8318124207858049
+}
