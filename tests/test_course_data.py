@@ -1,12 +1,19 @@
 import unittest
 
 from src.course_data import COLUMNS, TRAIN_SHEET, _read_split
+from src.prediction_examples import target_question
 
 FIRST = (100, 1, 10, "3|5", 1, "2019-11-03 01:30:00 -0700", "2019-11-03 01:30:01 -0700", 8)
 SECOND = (100, 2, 11, "6", 0, "2019-11-03 01:05:02 -0800", "2019-11-03 01:05:01 -0800", 9)
 
 
 class CourseDataTests(unittest.TestCase):
+    def test_historical_times_are_opt_in_and_excluded_from_target(self) -> None:
+        timed = _read_split(TRAIN_SHEET, [COLUMNS, FIRST, SECOND], include_history_times=True)
+        first = timed.histories[100][0]
+        self.assertEqual(first["end_time"].second, 1)
+        self.assertEqual(target_question(first), {"item_id": 10, "kc_ids": [3, 5]})
+
     def test_orders_with_utc_offsets_and_preserves_multiple_skills(self) -> None:
         split = _read_split(TRAIN_SHEET, [COLUMNS, FIRST, SECOND])
 

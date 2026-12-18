@@ -1,6 +1,7 @@
 from collections.abc import Iterator, Mapping, Sequence
+from datetime import datetime
 from random import Random
-from typing import Literal, TypedDict
+from typing import Literal, NotRequired, TypedDict
 
 
 class AnswerRecord(TypedDict):
@@ -17,6 +18,8 @@ class TargetQuestion(TypedDict):
 
 class HistoryAnswer(TargetQuestion):
     correct: Literal[0, 1]
+    start_time: NotRequired[datetime | str]
+    end_time: NotRequired[datetime | str]
 
 
 def target_question(answer: HistoryAnswer) -> TargetQuestion:

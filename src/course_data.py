@@ -32,12 +32,12 @@ class CourseSplit:
         }
 
 
-def read_course_splits(path: Path, *sheet_names: str) -> dict[str, CourseSplit]:
+def read_course_splits(path: Path, *sheet_names: str, include_history_times: bool = False) -> dict[str, CourseSplit]:
     """Read the course's fixed student splits from an XLSX file or its student ZIP."""
     workbook = load_workbook(_xlsx_source(path), read_only=True, data_only=True)
     try:
         splits = {
-            name: _read_split(name, workbook[name].values)
+            name: _read_split(name, workbook[name].values, include_history_times)
             for name in (sheet_names or (TRAIN_SHEET, VALIDATION_SHEET))
         }
     finally:
@@ -64,7 +64,7 @@ def _xlsx_source(path: Path) -> Path | BytesIO:
         return BytesIO(archive.read(workbooks[0]))
 
 
-def _read_split(sheet: str, rows: Iterable[tuple[object, ...]]) -> CourseSplit:
+def _read_split(sheet: str, rows: Iterable[tuple[object, ...]], include_history_times: bool = False) -> CourseSplit:
     rows = iter(rows)
     header = next(rows, ())
     if any(header.count(column) != 1 for column in COLUMNS):
@@ -102,6 +102,9 @@ def _read_split(sheet: str, rows: Iterable[tuple[object, ...]]) -> CourseSplit:
                 "kc_ids": _skills(fields["kc_ids"]),
                 "correct": cast(Literal[0, 1], correct),
             })
+            if include_history_times:
+                history[-1]["start_time"] = start_time
+                history[-1]["end_time"] = end_time
             previous_keys[student_id] = key
             negative_durations += start_time > end_time
         except (IndexError, ValueError) as error:

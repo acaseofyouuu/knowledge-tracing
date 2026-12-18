@@ -1,9 +1,15 @@
 {
   "split": "validation",
-  "model": "catboost_mastery_state",
+  "model": "catboost_mastery_with_history_pace",
   "predictions": 23670,
-  "auc": 0.8159,
-  "acc": 0.8055,
+  "auc": 0.818,
+  "acc": 0.8069,
+  "three_field": {
+    "model": "catboost_mastery_state",
+    "predictions": 23670,
+    "auc": 0.8159,
+    "acc": 0.8055
+  },
   "baseline": {
     "model": "item_rate",
     "predictions": 23670,

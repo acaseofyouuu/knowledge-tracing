@@ -1,0 +1,134 @@
+{
+  "holdout_students": 257,
+  "holdout_baseline": {
+    "correct": 29781,
+    "accuracy": 0.7949231262011531,
+    "auc": 0.8097624049840904
+  },
+  "holdout_options": [
+    {
+      "depth": 5,
+      "trees": 300,
+      "weight": 0.4,
+      "correct": 29833,
+      "accuracy": 0.7963111253469998,
+      "auc": 0.8108070585594993
+    },
+    {
+      "depth": 5,
+      "trees": 300,
+      "weight": 0.7,
+      "correct": 29831,
+      "accuracy": 0.7962577407644672,
+      "auc": 0.8109294398223594
+    },
+    {
+      "depth": 5,
+      "trees": 300,
+      "weight": 1.0,
+      "correct": 29846,
+      "accuracy": 0.7966581251334615,
+      "auc": 0.8105450157535559
+    },
+    {
+      "depth": 5,
+      "trees": 750,
+      "weight": 0.4,
+      "correct": 29849,
+      "accuracy": 0.7967382020072603,
+      "auc": 0.8112494157528457
+    },
+    {
+      "depth": 5,
+      "trees": 750,
+      "weight": 0.7,
+      "correct": 29848,
+      "accuracy": 0.796711509715994,
+      "auc": 0.8112621435572076
+    },
+    {
+      "depth": 5,
+      "trees": 750,
+      "weight": 1.0,
+      "correct": 29829,
+      "accuracy": 0.7962043561819346,
+      "auc": 0.8103989826570717
+    },
+    {
+      "depth": 8,
+      "trees": 300,
+      "weight": 0.4,
+      "correct": 29808,
+      "accuracy": 0.7956438180653427,
+      "auc": 0.8113181657895716
+    },
+    {
+      "depth": 8,
+      "trees": 300,
+      "weight": 0.7,
+      "correct": 29821,
+      "accuracy": 0.7959908178518044,
+      "auc": 0.8116745557885334
+    },
+    {
+      "depth": 8,
+      "trees": 300,
+      "weight": 1.0,
+      "correct": 29815,
+      "accuracy": 0.7958306641042067,
+      "auc": 0.8114446519319269
+    },
+    {
+      "depth": 8,
+      "trees": 750,
+      "weight": 0.4,
+      "correct": 29802,
+      "accuracy": 0.7954836643177451,
+      "auc": 0.8115147983162909
+    },
+    {
+      "depth": 8,
+      "trees": 750,
+      "weight": 0.7,
+      "correct": 29810,
+      "accuracy": 0.7956972026478752,
+      "auc": 0.8114555243154545
+    },
+    {
+      "depth": 8,
+      "trees": 750,
+      "weight": 1.0,
+      "correct": 29791,
+      "accuracy": 0.795190049113816,
+      "auc": 0.8103873221978907
+    }
+  ],
+  "chosen": {
+    "depth": 5,
+    "trees": 750,
+    "weight": 0.4,
+    "correct": 29849,
+    "accuracy": 0.7967382020072603,
+    "auc": 0.8112494157528457
+  },
+  "threshold": 0.5,
+  "validation_targets": 23670,
+  "three_field_baseline": {
+    "correct": 19066,
+    "accuracy": 0.8054921841994085,
+    "auc": 0.8159330637075656
+  },
+  "with_past_times": {
+    "correct": 19100,
+    "accuracy": 0.8069286016054077,
+    "auc": 0.8179941187123768
+  },
+  "common_total": 3981,
+  "common_fixed": 34,
+  "corrected": 155,
+  "introduced": 121,
+  "paired_student_bootstrap_interval": [
+    0.00016529426496593645,
+    0.0027991492319394593
+  ]
+}
